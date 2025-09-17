@@ -1,0 +1,15 @@
+﻿@inherits LayoutComponentBase
+@inject Initialization init
+
+<div style="position:relative;display:flex;justify-content:center;align-items:center;width:100%;min-height:97vh;" @onclick="init.HandleMainLayoutClickEvent">
+    <Header />
+    @Body
+</div>
+
+@code
+{
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender) await init.InitializeTheme();
+    }
+}

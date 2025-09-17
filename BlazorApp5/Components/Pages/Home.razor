@@ -1,0 +1,75 @@
+﻿@page "/"
+
+<PageTitle>Home</PageTitle>
+<style>
+    .rg {
+    font-size: 14px;
+    }
+
+    .lg {
+    font-size: 18px;
+    }
+
+    .nm {
+    font-size: 16px;
+    }
+
+    .sm {
+    font-size: 12px;
+    }
+
+    .card-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #0ea5e9;
+    margin-top: 4px;
+    margin-left: 6px;
+    margin-right: 4px
+    }
+</style>
+<Animate Type="AnimationType.Fade" Duration="1s" Iteration="1">
+
+    <Card Style="min-width: 350px; max-width: 350px;">
+        <CardHeader>
+            <h3>Join to waitlist.</h3>
+            <p>description</p>
+        </CardHeader>
+        <CardContent>
+            <div style="display: flex; flex-direction: column; gap: 1rem; padding: 0.5rem 0">
+                <Input Label="Name" Placeholder="Name of your project" TItem="string" />
+                <Input Label="Framework" Placeholder="Select" TItem="string" />
+            </div>
+        </CardContent>
+        <CardFooter>
+            <div class="flex jcsb" style="width: 100%; padding: 1.5rem; padding-top: 0">
+                <Button Text="@buttonText" Width="100%" Style="text-align:center;justify-content:center;" Type="@deployButtonType" OnClick="DeployProject" Disabled="@isDisabled" />
+            </div>
+        </CardFooter>
+    </Card>
+</Animate>
+
+
+@code {
+    private string projectName;
+    private string projectFramework;
+
+    private string buttonText { get; set; } = "Gönder";
+    private bool isLoading = false;
+    private bool isDisabled = false;
+    private ButtonType deployButtonType = ButtonType.Primary;
+    private async Task DeployProject()
+    {
+        deployButtonType = ButtonType.Loading;
+        StateHasChanged();
+
+        await Task.Delay(1500);
+
+        isDisabled = true;
+        buttonText = "Gönderildi";
+        deployButtonType = ButtonType.Primary;
+        StateHasChanged();
+
+    }
+
+}
